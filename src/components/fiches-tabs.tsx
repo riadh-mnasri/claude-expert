@@ -112,14 +112,14 @@ export function FichesTabs() {
       >
         <TabsTrigger
           value="fiches"
-          className="min-h-11 gap-2 rounded-none border-b-2 border-transparent pb-3 pt-1 text-sm data-active:border-primary"
+          className="min-h-11 min-w-0 flex-1 gap-1.5 whitespace-normal rounded-none border-b-2 border-transparent px-1 pb-3 pt-1 text-[13px] leading-tight sm:flex-none sm:gap-2 sm:px-1.5 sm:text-sm data-active:border-primary"
         >
           <BookMarked className="size-4" />
           Fiches de révision
         </TabsTrigger>
         <TabsTrigger
           value="nouveautes"
-          className="min-h-11 gap-2 rounded-none border-b-2 border-transparent pb-3 pt-1 text-sm data-active:border-primary"
+          className="min-h-11 min-w-0 flex-1 gap-1.5 whitespace-normal rounded-none border-b-2 border-transparent px-1 pb-3 pt-1 text-[13px] leading-tight sm:flex-none sm:gap-2 sm:px-1.5 sm:text-sm data-active:border-primary"
         >
           <Sparkles className="size-4" />
           Nouveautés Claude

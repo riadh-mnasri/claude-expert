@@ -89,7 +89,7 @@ export function ProgressDashboard() {
             navigateur.
           </p>
         </div>
-        <Button variant="outline" size="sm" onClick={handleReset}>
+        <Button variant="outline" size="sm" className="min-h-11 sm:min-h-0" onClick={handleReset}>
           <RotateCcw className="size-4" />
           Réinitialiser
         </Button>

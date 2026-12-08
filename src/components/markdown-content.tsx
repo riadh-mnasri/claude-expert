@@ -4,7 +4,7 @@ import rehypeHighlight from "rehype-highlight";
 
 export function MarkdownContent({ content }: { content: string }) {
   return (
-    <div className="prose prose-neutral dark:prose-invert max-w-none break-words prose-headings:scroll-mt-24 prose-headings:font-semibold prose-pre:rounded-xl prose-pre:border prose-pre:border-border prose-pre:bg-secondary/40 prose-code:before:content-none prose-code:after:content-none prose-table:text-sm">
+    <div className="reading-prose prose dark:prose-invert break-words prose-headings:scroll-mt-24 prose-headings:font-semibold prose-pre:rounded-xl prose-pre:border prose-pre:border-border prose-code:before:content-none prose-code:after:content-none prose-table:text-sm">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeHighlight]}
