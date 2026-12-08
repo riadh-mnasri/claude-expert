@@ -76,7 +76,7 @@ function CodeToggle({ code }: { code: string }) {
     <div className="border-t border-border/40">
       <button
         onClick={() => setOpen(!open)}
-        className="flex w-full items-center gap-1.5 px-4 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
+        className="flex min-h-11 w-full items-center gap-1.5 px-4 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
       >
         <Code2 className="size-3 shrink-0" />
         {open ? "Masquer l'exemple" : "Voir un exemple"}
@@ -112,14 +112,14 @@ export function FichesTabs() {
       >
         <TabsTrigger
           value="fiches"
-          className="gap-2 rounded-none border-b-2 border-transparent pb-3 pt-1 text-sm data-active:border-primary"
+          className="min-h-11 gap-2 rounded-none border-b-2 border-transparent pb-3 pt-1 text-sm data-active:border-primary"
         >
           <BookMarked className="size-4" />
           Fiches de révision
         </TabsTrigger>
         <TabsTrigger
           value="nouveautes"
-          className="gap-2 rounded-none border-b-2 border-transparent pb-3 pt-1 text-sm data-active:border-primary"
+          className="min-h-11 gap-2 rounded-none border-b-2 border-transparent pb-3 pt-1 text-sm data-active:border-primary"
         >
           <Sparkles className="size-4" />
           Nouveautés Claude
@@ -134,7 +134,7 @@ export function FichesTabs() {
               key={f.value}
               onClick={() => setActiveFilter(f.value)}
               className={cn(
-                "rounded-full border px-3 py-1 text-sm font-medium transition-colors",
+                "min-h-10 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors",
                 activeFilter === f.value
                   ? "border-primary/30 bg-primary/10 text-primary"
                   : "border-border/60 bg-background text-muted-foreground hover:text-foreground"

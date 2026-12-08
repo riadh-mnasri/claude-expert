@@ -14,18 +14,18 @@ export function SiteFooter() {
             Anthropic.
           </span>
         </div>
-        <nav className="flex gap-6 text-sm text-muted-foreground">
-          <Link href="/apprendre" className="hover:text-foreground">
+        <nav className="flex gap-2 text-sm text-muted-foreground">
+          <Link href="/apprendre" className="inline-flex min-h-11 items-center px-2 hover:text-foreground">
             Apprendre
           </Link>
-          <Link href="/quiz" className="hover:text-foreground">
+          <Link href="/quiz" className="inline-flex min-h-11 items-center px-2 hover:text-foreground">
             Quiz
           </Link>
         </nav>
       </div>
       <div className="border-t border-border/60 px-4 py-4 text-center text-xs text-muted-foreground sm:px-6">
         © {year} WeHighTech,{" "}
-        <a href="https://riadh-mnasri.pro" className="hover:text-foreground hover:underline">
+        <a href="https://riadh-mnasri.pro" className="inline-flex min-h-11 items-center hover:text-foreground hover:underline">
           Riadh MNASRI
         </a>
         . Tous droits réservés.

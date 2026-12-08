@@ -169,4 +169,32 @@ export const skillsQuestions: QuizQuestion[] = [
     explanation: "claude plugin eval exécute les suites d'évaluation d'un plugin dans un bac à sable, produit un rapport JSON et peut tourner en CI.",
     difficulty: "Moyen",
   },
+  {
+    id: "skill-plugin-git",
+    categorySlug: "skills",
+    question: "Depuis décembre 2026, comment installer un plugin directement depuis un dépôt GitHub ?",
+    options: [
+      "git clone dans ~/.claude/plugins puis redémarrer",
+      "/plugin install owner/repo",
+      "claude mcp add owner/repo",
+      "Ce n'est pas possible, il faut passer par une marketplace",
+    ],
+    answerIndex: 1,
+    explanation: "/plugin install accepte une adresse git (git@, https:// ou owner/repo) et la session charge le plugin sans /reload-plugins.",
+    difficulty: "Facile",
+  },
+  {
+    id: "skill-code-mode",
+    categorySlug: "skills",
+    question: "Que fait Code Mode, ajouté en expérimental en novembre 2026 ?",
+    options: [
+      "Il bascule Claude Code sur un modèle spécialisé en code",
+      "Claude écrit un script JavaScript qui enchaîne ses appels d'outils et ne renvoie que le résultat utile",
+      "Il désactive toutes les permissions pour aller plus vite",
+      "Il transforme chaque skill en serveur MCP",
+    ],
+    answerIndex: 1,
+    explanation: "Code Mode réduit les allers-retours et la sortie d'outils renvoyée au modèle en regroupant les appels dans un script.",
+    difficulty: "Moyen",
+  },
 ];

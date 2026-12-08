@@ -186,11 +186,12 @@ Au-delà d'un certain remplissage, Claude Code peut **auto-compacter** automatiq
       },
       {
         heading: "Effort, Ultracode et Fast Mode",
-        body: `Le **niveau d'effort** règle combien le modèle réfléchit avant de répondre et d'agir. Sur les modèles récents (Opus 5.5, Sonnet 5.5), il existe cinq niveaux : **Low**, **Medium** (défaut dans Claude Code pour ces modèles), **High**, **Xhigh** et **Max**. Plus l'effort est élevé, plus la réponse est soignée, mais plus elle est lente et coûteuse.
+        body: `Le **niveau d'effort** règle combien le modèle réfléchit avant de répondre et d'agir. Sur les modèles actuels (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5), il existe cinq niveaux : **Low**, **Medium**, **High**, **Xhigh** et **Max**. L'effort par défaut dépend du modèle : Medium pour Opus 5.5 et Haiku 5.5, High pour Fable 5.2 et Sonnet 5.5. Plus l'effort est élevé, plus la réponse est soignée, mais plus elle est lente et coûteuse.
 
 - \`/effort\` ouvre le sélecteur de niveau. On peut aussi rebinder les actions \`effortSlider:increaseEffort\` / \`decreaseEffort\` dans ses raccourcis clavier.
 - **Ultracode** est une bascule indépendante dans \`/effort\` (touche **Tab**, ou \`/effort ultracode on|off\`). Elle ne force plus l'effort xhigh : on choisit les deux séparément.
-- **Fast Mode** (\`/fast\`) est une autre chose : c'est le **même** modèle Opus avec une sortie accélérée (jusqu'à 2,5x sur Opus 5.5), facturée plus cher. Il ne bascule pas vers un modèle plus petit.
+- Le mot **ultrathink** dans un message lance ce tour en effort **xhigh**. Les sous-agents ont leur propre effort (paramètre \`effort\` de l'outil Agent, ou \`CLAUDE_CODE_SUBAGENT_EFFORT\`), et \`maxEffortLevel\` permet à une organisation de plafonner l'effort.
+- **Fast Mode** (\`/fast\`) est une autre chose : c'est le **même** modèle avec une sortie accélérée (jusqu'à 2,5x sur Opus 5.5 et Fable 5.2), facturée plus cher. Il ne bascule pas vers un modèle plus petit.
 
 Règle pratique : effort bas pour les tâches mécaniques (renommer, formater), effort élevé pour le débogage difficile ou les choix d'architecture.`,
       },
@@ -203,6 +204,8 @@ Règle pratique : effort bas pour les tâches mécaniques (renommer, formater), 
 | \`low\` / \`medium\` | Peu de remarques, mais très fiables |
 | \`high\` → \`max\` | Couverture plus large, remarques parfois incertaines |
 | \`ultra\` | Revue approfondie multi-agents exécutée dans le cloud, déclenchée et facturée à la demande de l'utilisateur |
+
+Sans cible, elle revoit toute la branche par rapport à la branche par défaut. Chaque remarque est classée **Important** (bug introduit), **Pre-existing** (bug déjà présent) ou **Nit** (détail). Si le repo contient un fichier \`REVIEW.md\` (à la racine ou par dossier), la revue suit ses règles. \`--max-findings <n>|all\` règle le nombre de remarques.
 
 Sans niveau, la commande reprend le dernier utilisé. \`--comment\` poste les remarques en commentaires sur la PR, \`--fix\` applique directement les corrections. L'ancienne commande \`/ultrareview\` n'est plus qu'un alias de \`/code-review ultra\`.
 
@@ -535,6 +538,20 @@ Côté plugins, \`claude plugin configure <plugin>\` affiche et modifie leurs op
 
 Une Skill peut elle-même recommander d'utiliser un sous-agent ou un serveur MCP particulier : ces mécanismes se combinent.`,
       },
+      {
+        heading: "Plugins, mods et Code Mode (fin 2026)",
+        body: `Un **plugin** regroupe skills, sous-agents, hooks, commandes et serveurs MCP dans un paquet installable :
+
+- \`/plugin install <nom>@<marketplace>\` installe depuis une marketplace ; depuis décembre 2026, \`/plugin install owner/repo\` (ou une adresse \`git@\`/\`https://\`) installe directement depuis un dépôt git, et la session le charge sans redémarrage.
+- \`claude plugin validate\` vérifie un plugin, \`claude plugin eval\` exécute ses suites d'évaluation dans un bac à sable (utilisable en CI).
+- \`engines["claude-code"]\` dans \`plugin.json\` limite un plugin à une plage de versions.
+
+Les **mods** (octobre 2026) sont des plugins qui touchent à l'interface et au comportement : un panneau à côté du chat, une status line, une notification, un hook sur chaque appel d'outil. Le mod intégré **easel** dessine des graphiques dans la conversation.
+
+Un skill long peut passer **en arrière-plan** (« Run in background ») sur Desktop, dans le cloud et en Remote Control ; \`background: false\` dans son frontmatter le garde au premier plan. \`/skill-doctor\` montre le coût en contexte de chaque skill.
+
+**Code Mode** (expérimental depuis novembre 2026) change la façon dont Claude utilise ses outils : au lieu d'un appel à la fois, il écrit un petit script JavaScript qui enchaîne les appels et ne renvoie au modèle que le résultat utile. Moins d'allers-retours, moins de tokens.`,
+      },
     ],
     keyTakeaways: [
       "Une Skill packagise des instructions + ressources, chargées seulement si pertinentes.",
@@ -654,7 +671,9 @@ On l'invoque ensuite via l'outil **Task/Agent** (\`subagent_type: "code-reviewer
 
 Un nouvel appel d'agent démarre **sans mémoire** de la conversation en cours : tout le contexte nécessaire doit être inclus explicitement dans le prompt de délégation.
 
-Exception : le sous-agent **fork** (\`subagent_type: "fork"\`) est une copie de l'agent courant qui **hérite de toute la conversation**. Il tourne en arrière-plan, toujours sur le même modèle, et garde les sorties de ses outils hors du contexte principal. Pratique pour creuser une piste sans tout réexpliquer.`,
+Exception : le sous-agent **fork** (\`subagent_type: "fork"\`) est une copie de l'agent courant qui **hérite de toute la conversation**. Il tourne en arrière-plan, toujours sur le même modèle, et garde les sorties de ses outils hors du contexte principal. Pratique pour creuser une piste sans tout réexpliquer. La commande \`/fork\` fait la même chose depuis le prompt.
+
+Depuis l'été 2026, les sous-agents tournent **en arrière-plan par défaut** et peuvent eux-mêmes lancer des sous-agents (chaînes limitées à cinq niveaux). Leurs demandes de permission remontent dans la session principale.`,
       },
       {
         heading: "Bien rédiger un prompt de délégation",
@@ -726,7 +745,12 @@ Différence avec les hooks (module suivant) : un hook réagit à un **événemen
 | \`UserPromptSubmit\` | quand l'utilisateur envoie un message |
 | \`SessionStart\` / \`SessionEnd\` | au démarrage / à la fin d'une session |
 | \`Stop\` | quand l'agent termine sa réponse |
-| \`Notification\` | sur certains événements informatifs |`,
+| \`Notification\` | sur certains événements informatifs |
+| \`SubagentStop\` | quand un sous-agent termine |
+| \`PreCompact\` | avant une compaction du contexte |
+| \`Interrupt\` | quand un tour est interrompu (par vous, une autre session ou le système) |
+
+Un hook peut être de type **command** (script shell), **http**, **prompt** ou **agent** (un modèle évalue la situation), ou **mcp_tool**. Avec \`"onFailure": "block"\`, un hook qui plante bloque l'action au lieu de la laisser passer : à utiliser pour les garde-fous de sécurité.`,
       },
       {
         heading: "Exemple : formater automatiquement après chaque édition",

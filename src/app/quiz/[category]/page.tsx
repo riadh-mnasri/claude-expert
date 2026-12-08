@@ -47,7 +47,7 @@ export default async function QuizCategoryPage({
       <div className="mx-auto max-w-2xl px-4 pt-8 sm:px-6">
         <Link
           href="/quiz"
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="size-3.5" />
           Toutes les catégories
