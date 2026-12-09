@@ -1,6 +1,6 @@
 // © 2026 Riadh MNASRI. MIT License.
 // Makes the site installable and readable offline: pages from the network first, then from the cache.
-const CACHE = "site-v1";
+const CACHE = "site-v2";
 const IMMUTABLE = /^\/(_next\/static\/|icons\/)/;
 const STATIC = /\.(css|js|png|svg|ico|woff2?|webmanifest)$/;
 

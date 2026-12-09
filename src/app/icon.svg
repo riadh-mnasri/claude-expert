@@ -1,11 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath><g clip-path="url(#c)"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b2a20"/><stop offset="1" stop-color="#1f1813"/></linearGradient>
-<radialGradient id="h" cx="0.3" cy="0.2" r="0.9"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-<rect width="512" height="512" fill="url(#g)"/><rect width="512" height="512" fill="url(#h)"/><g transform="translate(256 256)" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <rect x="-148" y="-104" width="270" height="210" rx="30" fill="#f6efe6"/>
-      <path d="M-148 -60 H122" stroke="#e5d8c8" stroke-width="6"/>
-      <circle cx="-118" cy="-82" r="8" fill="#c96a3f" stroke="none"/><circle cx="-92" cy="-82" r="8" fill="#e0b25a" stroke="none"/><circle cx="-66" cy="-82" r="8" fill="#9bb07a" stroke="none"/>
-      <path d="M-104 -16 L-54 20 L-104 56" stroke="#c0582c" stroke-width="22"/>
-      <path d="M-24 56 H60" stroke="#3b2a20" stroke-width="20"/>
-      <circle cx="112" cy="92" r="52" fill="#e8b04f" stroke="#1f1813" stroke-width="10"/>
-      <path d="M112 62 L121 82 L143 84 L126 98 L131 120 L112 108 L93 120 L98 98 L81 84 L103 82 Z" fill="#fff7e8" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><clipPath id="clip"><rect width="512" height="512" rx="114"/></clipPath><g clip-path="url(#clip)"><defs><linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#2d2119"/><stop offset="1" stop-color="#110c09"/></linearGradient><radialGradient id="hl" cx="0.28" cy="0.18" r="0.95"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2a36f"/><stop offset="1" stop-color="#c0582c"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#bg)"/><rect width="512" height="512" fill="url(#hl)"/><g transform="translate(256 256)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 96 -100 A 140 140 0 1 0 96 100" stroke="url(#c)" stroke-width="40"/>
+      <path d="M -40 -52 L 22 0 L -40 52" stroke="#f6efe6" stroke-width="34"/>
+      <path d="M 48 52 H 100" stroke="#f6efe6" stroke-width="34"/>
     </g></g></svg>
