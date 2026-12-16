@@ -294,6 +294,39 @@ description: Déploie l'app sur staging après
 
 export const nouveautes: Nouveaute[] = [
   {
+    id: "claude-code-mi-decembre-2026",
+    period: "9 au 16 décembre 2026",
+    title: "Claude Code 2.1.346 à 2.1.348 : /eval-builder, événements MCP, voix",
+    type: "Claude Code",
+    impact: "important",
+    highlights: [
+      "/eval-builder (bêta, plans payants) mesure /code-review sur l'historique du dépôt avant de lui faire confiance",
+      "Claude Code refuse un rm sur le dossier personnel, le disque ou les dossiers système (macOS, Linux, WSL)",
+      "Le hook UserPromptSubmit reçoit les pièces jointes du prompt ; CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP restaure la configuration",
+      "Sous l'effort max, /code-review masque les remarques mineures avec Opus 5.5 et Fable",
+      "sandbox.allowNewRepositories (macOS) et OTEL_LOG_SYSTEM_PROMPTS (désactivé par défaut) ; le mode auto vérifie les modifications de scripts de hooks",
+      "Breaking : CLAUDE_CONFIG_DIR, gestion des CA TLS et règles Bash allow avec xargs changent en 2.1.347",
+      "Événements MCP (bêta) : Claude Code réagit aux événements émis par un serveur MCP",
+      "Conversations vocales dans Claude Code sur le web et le desktop (bêta Pro, Max, Ultra, Team) ; sessions SSH en GA dans l'onglet Code de Claude Desktop",
+    ],
+  },
+  {
+    id: "plateforme-mi-decembre-2026",
+    period: "9 au 16 décembre 2026",
+    title: "Plateforme : outils asynchrones, OpenTelemetry, SDK Rust, Claude Duet",
+    type: "Plateforme",
+    impact: "important",
+    highlights: [
+      "Outils asynchrones en GA : Claude continue pendant qu'un outil long tourne et reçoit le résultat plus tard",
+      "Mode auto pour les outils personnalisés dans Managed Agents (bêta) ; IP Allowlist API (bêta)",
+      "OpenTelemetry pour Claude Platform en GA et SDK Rust en bêta publique (16 décembre)",
+      "Tunnels MCP en GA sur Claude Enterprise pour joindre des serveurs dans un réseau privé",
+      "Claude Duet sort de la preview (Pro, Max, Ultra, Team) ; Sign in with Claude pour les plugins (bêta)",
+      "Claude Design intégré à Claude (le site séparé a fermé le 14 décembre) ; routeur automatique de modèle en bêta Enterprise",
+      "Aucun nouveau modèle en décembre : Fable 5.2, Mythos 5.2, Opus 5.5, Sonnet 5.5 et Haiku 5.5 restent la gamme actuelle",
+    ],
+  },
+  {
     id: "claude-code-decembre-2026",
     period: "Décembre 2026",
     title: "Claude Code : plugins depuis git, skills en arrière-plan, REVIEW.md",

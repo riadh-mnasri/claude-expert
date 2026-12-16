@@ -20,6 +20,7 @@ const NAV_LINKS = [
   { href: "/apprendre", label: "Apprendre" },
   { href: "/quiz", label: "Quiz" },
   { href: "/fiches", label: "Fiches" },
+  { href: "/nouveautes", label: "Nouveautés" },
   { href: "/progression", label: "Progression" },
 ];
 

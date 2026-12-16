@@ -201,60 +201,66 @@ export function FichesTabs() {
 
       {/* ── Nouveautés tab ─────────────────────────────── */}
       <TabsContent value="nouveautes">
-        <div className="relative pl-6 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-px before:bg-border/60">
-          {nouveautes.map((item) => (
-            <div key={item.id} className="relative mb-5 last:mb-0">
-              <span
-                className={cn(
-                  "absolute -left-[23px] top-[22px] size-3 rounded-full border-2 border-background",
-                  IMPACT_DOT[item.impact]
-                )}
-              />
-              <div className="rounded-xl border border-border/60 bg-card p-5">
-                <div className="mb-3 flex flex-wrap items-center gap-2">
-                  <span
-                    className={cn(
-                      "rounded-full px-2 py-0.5 text-[11px] font-medium",
-                      TYPE_BADGE[item.type]
-                    )}
-                  >
-                    {item.type}
-                  </span>
-                  <span
-                    className={cn(
-                      "flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium",
-                      item.impact === "majeur"
-                        ? "bg-primary/10 text-primary"
-                        : item.impact === "important"
-                        ? "bg-blue-500/10 text-blue-700 dark:text-blue-400"
-                        : "bg-muted text-muted-foreground"
-                    )}
-                  >
-                    <span
-                      className={cn("size-1.5 rounded-full", IMPACT_DOT[item.impact])}
-                    />
-                    {IMPACT_LABEL[item.impact]}
-                  </span>
-                  <span className="ml-auto text-xs text-muted-foreground">
-                    {item.period}
-                  </span>
-                </div>
-
-                <h3 className="mb-3 font-semibold">{item.title}</h3>
-
-                <ul className="space-y-1.5">
-                  {item.highlights.map((h) => (
-                    <li key={h} className="flex gap-2 text-sm text-muted-foreground">
-                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-muted-foreground/40" />
-                      {h}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
-        </div>
+        <NouveautesTimeline />
       </TabsContent>
     </Tabs>
+  );
+}
+
+export function NouveautesTimeline() {
+  return (
+    <div className="relative pl-6 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-px before:bg-border/60">
+      {nouveautes.map((item) => (
+        <div key={item.id} className="relative mb-5 last:mb-0">
+          <span
+            className={cn(
+              "absolute -left-[23px] top-[22px] size-3 rounded-full border-2 border-background",
+              IMPACT_DOT[item.impact]
+            )}
+          />
+          <div className="rounded-xl border border-border/60 bg-card p-5">
+            <div className="mb-3 flex flex-wrap items-center gap-2">
+              <span
+                className={cn(
+                  "rounded-full px-2 py-0.5 text-[11px] font-medium",
+                  TYPE_BADGE[item.type]
+                )}
+              >
+                {item.type}
+              </span>
+              <span
+                className={cn(
+                  "flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium",
+                  item.impact === "majeur"
+                    ? "bg-primary/10 text-primary"
+                    : item.impact === "important"
+                    ? "bg-blue-500/10 text-blue-700 dark:text-blue-400"
+                    : "bg-muted text-muted-foreground"
+                )}
+              >
+                <span
+                  className={cn("size-1.5 rounded-full", IMPACT_DOT[item.impact])}
+                />
+                {IMPACT_LABEL[item.impact]}
+              </span>
+              <span className="ml-auto text-xs text-muted-foreground">
+                {item.period}
+              </span>
+            </div>
+
+            <h3 className="mb-3 font-semibold">{item.title}</h3>
+
+            <ul className="space-y-1.5">
+              {item.highlights.map((h) => (
+                <li key={h} className="flex min-w-0 gap-2 text-sm text-muted-foreground [overflow-wrap:anywhere]">
+                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-muted-foreground/40" />
+                  {h}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }

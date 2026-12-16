@@ -464,6 +464,13 @@ Ces règles s'appliquent **avant** que le modèle ne décide quoi que ce soit : 
         heading: "Sandboxing et environnements isolés",
         body: `Pour des tâches qui nécessitent plus de liberté (ex: exécuter du code généré, tester des commandes risquées), on peut isoler l'exécution dans un environnement jetable : conteneur Docker, VM, ou un *worktree* git séparé. Cela permet d'autoriser des actions plus larges sans risque pour l'environnement principal : c'est le même principe que les agents qui tournent avec \`isolation: "worktree"\` pour travailler sur une copie du repo.`,
       },
+      {
+        heading: "Garde-fous ajoutés en décembre 2026",
+        body: `- 2.1.347 : Claude Code **refuse un \`rm\`** visant le dossier personnel, le disque ou les dossiers système (macOS, Linux, WSL).
+- 2.1.341 : les commandes en bac à sable **ne lisent plus les identifiants SSH et cloud** enregistrés par défaut.
+- 2.1.340 : le réglage géré \`lockedEffortLevel\` permet à une organisation de **verrouiller le niveau d'effort**.
+- Attention, 2.1.347 contient des changements cassants sur \`CLAUDE_CONFIG_DIR\`, la gestion des CA TLS et les règles Bash allow qui utilisent \`xargs\`.`,
+      },
     ],
     keyTakeaways: [
       "4 modes : Normal, Auto-accept edits, Plan Mode, Bypass (à éviter hors sandbox).",
@@ -615,6 +622,14 @@ Un serveur MCP peut tourner en **local** (process lancé sur votre machine, tran
 - Limitez les **scopes/tokens** fournis aux serveurs MCP au strict nécessaire (principe du moindre privilège).
 - Vérifiez régulièrement la liste des serveurs connectés (\`claude mcp list\`) et retirez ceux qui ne sont plus utilisés.
 - Pour des données très volumineuses, préférez des outils qui **paginent/filtrent** côté serveur plutôt que de tout charger dans le contexte du modèle.`,
+      },
+      {
+        heading: "Événements et tunnels MCP (décembre 2026)",
+        body: `Deux nouveautés changent la façon d'utiliser MCP avec Claude Code :
+- **Événements MCP** (bêta, 15 décembre 2026) : un serveur MCP peut émettre des événements auxquels Claude Code réagit, au lieu d'attendre qu'on interroge ses outils.
+- **Tunnels MCP** (GA sur Claude Enterprise, 16 décembre 2026) : joindre des serveurs MCP situés dans un réseau privé sans les exposer sur internet.
+
+La spécification actuelle reste la révision \`2026-07-28\` ; la prochaine est visée pour le 30 mars 2027.`,
       },
     ],
     keyTakeaways: [
@@ -785,6 +800,11 @@ fi
 \`\`\`
 
 Les hooks tournent avec les **permissions de votre utilisateur système** : ils sont puissants, mais doivent être audités comme du code de production : un hook mal écrit peut bloquer (ou pire, casser) des actions légitimes.`,
+      },
+      {
+        heading: "Nouveautés des hooks (décembre 2026)",
+        body: `- Depuis 2.1.348, l'entrée du hook \`UserPromptSubmit\` contient les **pièces jointes** du prompt : un hook peut refuser un fichier sensible avant qu'il parte au modèle.
+- Depuis 2.1.346, le mode auto **vérifie les modifications des scripts de hooks** : un agent ne peut plus affaiblir silencieusement ses propres garde-fous.`,
       },
     ],
     keyTakeaways: [
